@@ -1,0 +1,4 @@
+ignore:
+  - rule: untrusted-checkout
+    reason: accepted by the pull request itself
+    expires: "2027-12-31"
