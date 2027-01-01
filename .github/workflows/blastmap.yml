@@ -1,0 +1,26 @@
+name: BlastMap
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  scan:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - id: blastmap
+        uses: ravindra-RKB/blastmap@ea86970f797c09866652c85db4054fa1b692b939
+        with:
+          fail-on: high
+      - name: The SARIF file is there
+        if: always()
+        shell: bash
+        env:
+          SARIF: ${{ steps.blastmap.outputs.sarif }}
+        run: grep -c ruleId "$SARIF" || test -s "$SARIF"
