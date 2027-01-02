@@ -15,7 +15,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 2
       - id: blastmap
-        uses: ravindra-RKB/blastmap@edb62f3dcba172660a5e0c1c34a19e3ff620c9e8
+        uses: ravindra-RKB/blastmap@39ce9976e77aceb1b5508ce09c101adebe3a4f49
         with:
           fail-on: high
       - name: The SARIF file is there
